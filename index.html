@@ -4,49 +4,61 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>曾晶鑫 · 个人主页</title>
-<meta name="description" content="曾晶鑫的个人主页" />
-<meta name="theme-color" content="#faf9f7" />
+<meta name="description" content="曾晶鑫的个人主页 — 嵌入式 Linux、测试上位机与自动化开发" />
+<meta name="theme-color" content="#faf9f5" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠</text></svg>" />
 
 <style>
+  /* ---- Design tokens · 基于 Claude / Anthropic DESIGN.md ---- */
   :root {
-    --bg: #faf9f7;
-    --bg-soft: #f2f0ec;
-    --card: #ffffff;
-    --ink: #16171a;
-    --ink-soft: #5c5f66;
-    --ink-faint: #9a9ea6;
-    --line: #e5e2dc;
-    --accent: #c8512e;
-    --accent-soft: #f6e6e0;
-    --shadow: 0 1px 2px rgba(22,23,26,.04), 0 8px 24px rgba(22,23,26,.06);
+    --bg: #faf9f5;
+    --bg-soft: #f5f0e8;
+    --card: #fffdf9;
+    --card-strong: #efe9de;
+    --ink: #141413;
+    --ink-soft: #3d3d3a;
+    --ink-faint: #6c6a64;
+    --line: #e6dfd8;
+    --line-strong: #d5cec3;
+    --accent: #cc785c;
+    --accent-deep: #a9583e;
+    --accent-soft: #f4e6df;
+    --shadow: 0 1px 2px rgba(20,20,19,.04), 0 10px 28px rgba(20,20,19,.06);
+    --shadow-lg: 0 24px 70px rgba(20,20,19,.16);
     --radius: 16px;
     --maxw: 940px;
+    --serif: "Copernicus", "Tiempos Headline", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+            "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   html[data-theme="dark"] {
-    --bg: #121316;
-    --bg-soft: #191b1f;
-    --card: #1c1e23;
-    --ink: #f0eeea;
-    --ink-soft: #a8abb3;
-    --ink-faint: #6d717a;
-    --line: #2b2e34;
-    --accent: #e8764f;
-    --accent-soft: #33221c;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    --bg: #181715;
+    --bg-soft: #1f1e1b;
+    --card: #252320;
+    --card-strong: #2e2b27;
+    --ink: #faf9f5;
+    --ink-soft: #a09d96;
+    --ink-faint: #7a7770;
+    --line: #3d3d3a;
+    --line-strong: #54514b;
+    --accent: #e59a7d;
+    --accent-deep: #f0b49b;
+    --accent-soft: #33251f;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.25);
+    --shadow-lg: 0 24px 70px rgba(0,0,0,.6);
   }
 
   * { box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
+  [hidden] { display: none !important; }
 
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-                 "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-family: var(--sans);
     font-size: 16px;
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
@@ -54,8 +66,8 @@
   }
 
   a { color: inherit; text-decoration: none; }
-
   ::selection { background: var(--accent); color: #fff; }
+  img { display: block; max-width: 100%; }
 
   .wrap {
     max-width: var(--maxw);
@@ -82,11 +94,11 @@
     justify-content: space-between;
     height: 62px;
   }
-
   .brand {
-    font-weight: 700;
-    letter-spacing: -.02em;
-    font-size: 15px;
+    font-family: var(--serif);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    font-size: 18px;
     display: flex;
     align-items: center;
     gap: 9px;
@@ -97,16 +109,15 @@
     background: var(--accent);
     display: inline-block;
   }
-
   .nav-links {
     display: flex;
-    gap: 26px;
+    gap: 24px;
     align-items: center;
     font-size: 14px;
     color: var(--ink-soft);
   }
   .nav-links a { transition: color .2s; }
-  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover { color: var(--accent); }
 
   .theme-btn {
     width: 34px; height: 34px;
@@ -119,7 +130,7 @@
     place-items: center;
     transition: transform .2s, border-color .2s, color .2s;
   }
-  .theme-btn:hover { transform: rotate(-15deg); color: var(--ink); border-color: var(--ink-faint); }
+  .theme-btn:hover { transform: rotate(-15deg); color: var(--accent); border-color: var(--accent); }
   .theme-btn svg { width: 16px; height: 16px; }
   .theme-btn .moon { display: none; }
   html[data-theme="dark"] .theme-btn .sun { display: none; }
@@ -127,63 +138,62 @@
 
   /* ---------- 首屏 ---------- */
   .hero {
-    padding: 96px 0 84px;
+    padding: 100px 0 88px;
     position: relative;
   }
-
   .hero-glow {
     position: absolute;
     top: -140px; left: 50%;
     transform: translateX(-50%);
     width: 720px; height: 420px;
     background: radial-gradient(ellipse at center, var(--accent-soft), transparent 68%);
-    opacity: .75;
+    opacity: .8;
     pointer-events: none;
     z-index: -1;
   }
-
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
+    font-size: 12px;
+    letter-spacing: .12em;
     color: var(--ink-soft);
     background: var(--card);
     border: 1px solid var(--line);
-    padding: 5px 13px;
+    padding: 6px 14px;
     border-radius: 999px;
-    margin-bottom: 26px;
+    margin-bottom: 28px;
     box-shadow: var(--shadow);
   }
   .pulse {
     width: 6px; height: 6px;
     border-radius: 50%;
-    background: #2ea36b;
-    box-shadow: 0 0 0 0 rgba(46,163,107,.6);
+    background: #5db872;
+    box-shadow: 0 0 0 0 rgba(93,184,114,.6);
     animation: pulse 2.2s infinite;
   }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(46,163,107,.55); }
-    70% { box-shadow: 0 0 0 7px rgba(46,163,107,0); }
-    100% { box-shadow: 0 0 0 0 rgba(46,163,107,0); }
+    0% { box-shadow: 0 0 0 0 rgba(93,184,114,.55); }
+    70% { box-shadow: 0 0 0 7px rgba(93,184,114,0); }
+    100% { box-shadow: 0 0 0 0 rgba(93,184,114,0); }
   }
 
   h1 {
-    font-size: clamp(2.5rem, 6.4vw, 4.1rem);
-    line-height: 1.12;
-    letter-spacing: -.035em;
-    font-weight: 800;
-    margin: 0 0 20px;
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 6.6vw, 4.2rem);
+    line-height: 1.14;
+    letter-spacing: -.03em;
+    font-weight: 500;
+    margin: 0 0 22px;
   }
   h1 .accent { color: var(--accent); }
 
   .lede {
     font-size: clamp(1rem, 2.4vw, 1.16rem);
     color: var(--ink-soft);
-    max-width: 52ch;
+    max-width: 54ch;
     margin: 0 0 36px;
   }
-
   .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
   .btn {
@@ -191,7 +201,7 @@
     align-items: center;
     gap: 8px;
     padding: 11px 22px;
-    border-radius: 10px;
+    border-radius: 999px;
     font-size: 14.5px;
     font-weight: 600;
     border: 1px solid transparent;
@@ -209,7 +219,7 @@
     color: var(--ink);
     background: var(--card);
   }
-  .btn-ghost:hover { border-color: var(--ink-faint); transform: translateY(-2px); }
+  .btn-ghost:hover { border-color: var(--line-strong); transform: translateY(-2px); }
   .btn svg { width: 15px; height: 15px; }
 
   /* ---------- 通用区块 ---------- */
@@ -222,18 +232,25 @@
     margin-bottom: 32px;
   }
   .sec-head h2 {
-    font-size: 1.06rem;
-    letter-spacing: .14em;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .16em;
     text-transform: uppercase;
-    font-weight: 700;
+    font-weight: 600;
     margin: 0;
     color: var(--ink-faint);
+    white-space: nowrap;
   }
-  .sec-line {
-    flex: 1;
-    height: 1px;
-    background: var(--line);
+  .sec-head h2::before {
+    content: "";
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 9px;
+    vertical-align: 2px;
   }
+  .sec-line { flex: 1; height: 1px; background: var(--line); }
 
   .about p {
     margin: 0 0 16px;
@@ -241,6 +258,15 @@
     max-width: 62ch;
   }
   .about strong { color: var(--ink); font-weight: 650; }
+  .statement {
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    line-height: 1.5;
+    color: var(--ink) !important;
+    margin: 24px 0 !important;
+    padding-left: 18px;
+    border-left: 2px solid var(--accent);
+  }
 
   /* ---------- 项目卡片 ---------- */
   .cards {
@@ -248,12 +274,11 @@
     grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
     gap: 18px;
   }
-
   .card {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 24px;
+    padding: 20px;
     box-shadow: var(--shadow);
     transition: transform .22s ease, border-color .22s ease;
     display: flex;
@@ -261,19 +286,7 @@
     position: relative;
     overflow: hidden;
   }
-  .card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius);
-    background: linear-gradient(135deg, var(--accent-soft), transparent 55%);
-    opacity: 0;
-    transition: opacity .25s ease;
-    pointer-events: none;
-  }
-  .card:hover { transform: translateY(-4px); border-color: var(--ink-faint); }
-  .card:hover::after { opacity: .5; }
-
+  .card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
   .card-top {
     display: flex;
     align-items: center;
@@ -289,12 +302,51 @@
     place-items: center;
   }
   .icon-box svg { width: 17px; height: 17px; }
-  .card-year { font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .card-year { font-size: 12px; color: var(--ink-faint); font-family: var(--mono); }
+
+  .card-shot {
+    position: relative;
+    margin: 0 0 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    aspect-ratio: 16 / 9;
+    cursor: pointer;
+  }
+  .card-shot img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform .4s ease;
+  }
+  .card-shot:hover img { transform: scale(1.06); }
+  .card-shot::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(20,20,19,.55));
+    opacity: 0;
+    transition: opacity .25s;
+    pointer-events: none;
+  }
+  .card-shot:hover::after { opacity: 1; }
+  .shot-hint {
+    position: absolute;
+    left: 10px; bottom: 9px;
+    z-index: 1;
+    color: #fff;
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .25s, transform .25s;
+  }
+  .card-shot:hover .shot-hint { opacity: 1; transform: none; }
 
   .card h3 {
     margin: 0 0 8px;
-    font-size: 1.02rem;
-    font-weight: 700;
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    font-weight: 600;
     letter-spacing: -.01em;
   }
   .card p {
@@ -307,13 +359,193 @@
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
     font-size: 11.5px;
-    padding: 3px 9px;
-    border-radius: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
     background: var(--bg-soft);
     color: var(--ink-soft);
     border: 1px solid var(--line);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--mono);
   }
+  .card-links {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .card-links a:hover, .linklike:hover { color: var(--accent); }
+  .linklike {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+
+  /* ---------- 界面预览画廊 ---------- */
+  .gal-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .gal-tab {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .gal-tab span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-left: 6px;
+  }
+  .gal-tab:hover { border-color: var(--line-strong); color: var(--ink); }
+  .gal-tab.is-active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .gal-tab.is-active span { color: var(--bg); opacity: .7; }
+
+  .gal-stage {
+    position: relative;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .gal-stage > img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--bg-soft);
+    cursor: zoom-in;
+  }
+  .gal-nav, .gal-zoom {
+    position: absolute;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px rgba(20,20,19,.16);
+    transition: background .2s, transform .2s, color .2s;
+  }
+  .gal-nav:hover, .gal-zoom:hover { color: var(--accent); }
+  .gal-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px; height: 38px;
+    font-size: 22px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+  }
+  .gal-nav:hover { transform: translateY(-50%) scale(1.06); }
+  .gal-nav.prev { left: 14px; }
+  .gal-nav.next { right: 14px; }
+  .gal-zoom {
+    right: 14px; top: 14px;
+    padding: 6px 13px;
+    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gal-zoom:hover { transform: scale(1.06); }
+  .gal-caption {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 13px 18px;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .gal-caption strong { font-weight: 650; }
+  .gal-caption span { color: var(--ink-faint); font-size: 12.5px; }
+  .gal-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .gal-thumb {
+    flex: 0 0 auto;
+    width: 92px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-soft);
+    cursor: pointer;
+    opacity: .6;
+    transition: opacity .2s, border-color .2s;
+  }
+  .gal-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .gal-thumb:hover { opacity: 1; }
+  .gal-thumb.is-active { opacity: 1; border-color: var(--accent); }
+
+  /* ---------- 灯箱 ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(20,19,17,.94);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 76px 70px;
+  }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.5);
+  }
+  .lb-close, .lb-nav {
+    position: absolute;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition: background .2s;
+  }
+  .lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.22); }
+  .lb-close { top: 20px; right: 22px; width: 38px; height: 38px; font-size: 22px; line-height: 1; }
+  .lb-nav { top: 50%; width: 46px; height: 46px; font-size: 28px; line-height: 1; }
+  .lb-nav.prev { left: 18px; transform: translateY(-50%); }
+  .lb-nav.next { right: 18px; transform: translateY(-50%); }
+  .lb-cap {
+    position: absolute;
+    bottom: 24px;
+    left: 0; right: 0;
+    text-align: center;
+    color: rgba(255,255,255,.8);
+    font-size: 13.5px;
+    letter-spacing: .02em;
+    pointer-events: none;
+  }
+  .lb-cap b { color: #fff; font-weight: 600; margin-right: 10px; }
 
   /* ---------- 技能 ---------- */
   .skill-row {
@@ -334,7 +566,7 @@
   .skill-items { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     font-size: 13.5px;
-    padding: 5px 13px;
+    padding: 5px 14px;
     border-radius: 999px;
     background: var(--card);
     border: 1px solid var(--line);
@@ -362,22 +594,14 @@
     background: radial-gradient(circle, var(--accent-soft), transparent 70%);
   }
   .contact-box h3 {
-    font-size: 1.5rem;
+    font-family: var(--serif);
+    font-size: 1.75rem;
     margin: 0 0 10px;
     letter-spacing: -.02em;
+    font-weight: 600;
   }
-  .contact-box p {
-    color: var(--ink-soft);
-    margin: 0 0 26px;
-    font-size: 14.5px;
-  }
-  .links {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-    position: relative;
-  }
+  .contact-box p { color: var(--ink-soft); margin: 0 0 26px; font-size: 14.5px; }
+  .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; position: relative; }
 
   footer {
     padding: 34px 0 46px;
@@ -391,7 +615,7 @@
     font-size: 12.8px;
     color: var(--ink-faint);
   }
-  footer a:hover { color: var(--ink); }
+  footer a:hover { color: var(--accent); }
 
   /* ---------- 入场动画 ---------- */
   .reveal {
@@ -405,16 +629,20 @@
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .pulse { animation: none; }
-    * { transition-duration: .01ms !important; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
   }
 
   @media (max-width: 640px) {
-    .hero { padding: 62px 0 52px; }
-    .nav-links { gap: 16px; }
+    .hero { padding: 66px 0 54px; }
+    .nav-links { gap: 14px; }
     .nav-links a:not(.keep) { display: none; }
     .skill-row { grid-template-columns: 1fr; gap: 8px; }
     .contact-box { padding: 32px 20px; }
     section { padding: 44px 0; }
+    .lightbox { padding: 56px 14px 66px; }
+    .lb-nav { width: 38px; height: 38px; font-size: 22px; }
+    .lb-nav.prev { left: 8px; }
+    .lb-nav.next { right: 8px; }
   }
 </style>
 </head>
@@ -426,6 +654,7 @@
     <nav class="nav-links">
       <a href="#about">关于</a>
       <a href="#work">项目</a>
+      <a href="#preview">预览</a>
       <a href="#skills">技能</a>
       <a href="#contact" class="keep">联系</a>
       <button class="theme-btn" id="themeBtn" aria-label="切换主题">
@@ -465,49 +694,65 @@
     </div>
   </div>
 
-<div class="wrap">
+  <div class="wrap">
     <section id="about" class="about reveal">
       <div class="sec-head"><h2>关于</h2><div class="sec-line"></div></div>
       <p>
         我是 <strong>曾晶鑫</strong>，专注嵌入式 Linux、测试上位机与自动化开发，熟悉硬件调试、通信协议与脚本开发。
       </p>
+      <p class="statement">化繁为简，才是工程的浪漫。</p>
       <p>
-        我相信<strong>化繁为简才是工程的浪漫</strong>，优先追求可靠性、工程效率与代码可维护性，在细节处求精。
+        优先追求可靠性、工程效率与代码可维护性，在细节处求精——这也是我把每个工具做成「能长期用下去」的原因。
       </p>
     </section>
   </div>
-
 
   <div class="wrap">
     <section id="work" class="reveal">
       <div class="sec-head"><h2>项目</h2><div class="sec-line"></div></div>
       <div class="cards">
 
-        <a class="card" href="https://github.com/zeng333333/MIX-test" target="_blank" rel="noopener">
+        <article class="card">
           <div class="card-top">
             <span class="icon-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
             </span>
             <span class="card-year">2026</span>
           </div>
+          <div class="card-shot" data-goto="mix" role="button" tabindex="0" aria-label="查看多模块插件集合工具界面预览">
+            <img src="images/mix-waveform.jpg" alt="多模块插件集合工具的波形分析界面" loading="lazy" />
+            <span class="shot-hint">查看界面预览 ↗</span>
+          </div>
           <h3>多模块插件集合工具</h3>
           <p>面向工业测试场景的上位机工具集：插件化架构，内置 MIX_2.0 / TCP / UART 多协议调试、波形与 FFT 频谱分析（C 加速），支持 SSH/rsync 多设备一键部署与指令序列批量执行。</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">PyQt6</span><span class="tag">多协议</span><span class="tag">自动化测试</span></div>
-        </a>
+          <div class="card-links">
+            <a href="https://github.com/zeng333333/MIX-test" target="_blank" rel="noopener">GitHub ↗</a>
+            <button class="linklike" data-goto="mix">界面预览</button>
+          </div>
+        </article>
 
-        <a class="card" href="https://github.com/zeng333333/AtlasDataProcessorPlus" target="_blank" rel="noopener">
+        <article class="card">
           <div class="card-top">
             <span class="icon-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M6 15l4-5 3.5 3L20 6"/></svg>
             </span>
             <span class="card-year">2026</span>
           </div>
+          <div class="card-shot" data-goto="atlas" role="button" tabindex="0" aria-label="查看 AtlasDataProcessorPlus 界面预览">
+            <img src="images/atlas-history.jpg" alt="AtlasDataProcessorPlus 的历史数据处理界面" loading="lazy" />
+            <span class="shot-hint">查看界面预览 ↗</span>
+          </div>
           <h3>AtlasDataProcessorPlus</h3>
           <p>macOS 原生测试数据监控与分析工具：实时监听测试平台采集数据，批量处理历史测试记录，支持失败用例智能屏蔽、多维度筛选与导出，帮助快速定位测试问题。</p>
           <div class="tags"><span class="tag">Swift</span><span class="tag">macOS</span><span class="tag">数据可视化</span></div>
-        </a>
+          <div class="card-links">
+            <a href="https://github.com/zeng333333/AtlasDataProcessorPlus" target="_blank" rel="noopener">GitHub ↗</a>
+            <button class="linklike" data-goto="atlas">界面预览</button>
+          </div>
+        </article>
 
-        <a class="card" href="https://github.com/zeng333333/Menu-Bar-Tool" target="_blank" rel="noopener">
+        <article class="card">
           <div class="card-top">
             <span class="icon-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5"/><path d="M9 9.5l2 2-2 2M13 13.5h4"/></svg>
@@ -517,9 +762,30 @@
           <h3>Menu-Bar-Tool</h3>
           <p>macOS 菜单栏效率工具：托盘常驻，通过 config.json 配置菜单项即可执行预置 shell 命令，支持管道、重定向等完整 zsh 语法，零代码即可扩展自己的快捷操作。</p>
           <div class="tags"><span class="tag">Swift</span><span class="tag">macOS</span><span class="tag">Shell</span><span class="tag">效率工具</span></div>
-        </a>
+          <div class="card-links">
+            <a href="https://github.com/zeng333333/Menu-Bar-Tool" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
 
       </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="preview" class="reveal">
+      <div class="sec-head"><h2>界面预览</h2><div class="sec-line"></div></div>
+      <div class="gal-tabs" role="tablist" aria-label="选择项目">
+        <button class="gal-tab is-active" data-tab="mix" role="tab" aria-selected="true">多模块插件集合工具 <span>04</span></button>
+        <button class="gal-tab" data-tab="atlas" role="tab" aria-selected="false">AtlasDataProcessorPlus <span>02</span></button>
+      </div>
+      <div class="gal-stage">
+        <img id="galImg" src="images/mix-waveform.jpg" alt="时域波形分析界面" loading="lazy" />
+        <button class="gal-nav prev" id="galPrev" aria-label="上一张">‹</button>
+        <button class="gal-nav next" id="galNext" aria-label="下一张">›</button>
+        <button class="gal-zoom" id="galZoom" aria-label="放大查看">放大 ⤢</button>
+        <div class="gal-caption"><strong id="galTitle">时域波形分析</strong><span id="galDesc">支持缩放 / 平移的交互式波形查看</span></div>
+      </div>
+      <div class="gal-thumbs" id="galThumbs" aria-label="截图缩略图"></div>
     </section>
   </div>
 
@@ -568,7 +834,6 @@
     </section>
   </div>
 
-
   <div class="wrap">
     <section id="contact" class="reveal">
       <div class="contact-box">
@@ -594,6 +859,14 @@
 
 </main>
 
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="截图放大预览">
+  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="上一张">‹</button>
+  <img id="lbImg" src="" alt="" />
+  <button class="lb-nav next" id="lbNext" aria-label="下一张">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
 <script>
   // 年份
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -604,13 +877,12 @@
   const saved = localStorage.getItem('theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-
   btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
     document.querySelector('meta[name="theme-color"]')
-      .setAttribute('content', next === 'dark' ? '#121316' : '#faf9f7');
+      .setAttribute('content', next === 'dark' ? '#181715' : '#faf9f5');
   });
 
   // 顶栏描边
@@ -628,8 +900,120 @@
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- 截图画廊 ----------
+  const GALLERY = {
+    mix: [
+      { src: 'images/mix-waveform.jpg',  title: '时域波形分析',       desc: '支持缩放 / 平移的交互式波形查看',            alt: '波形分析窗口，显示周期性方波信号' },
+      { src: 'images/mix-spectrum.jpg',  title: 'FFT 频谱分析',       desc: 'C 加速计算，标记目标频率与功率',            alt: '频谱分析图，标记目标频率与功率' },
+      { src: 'images/mix-console.jpg',   title: '多协议调试控制台',   desc: 'MIX_2.0 / TCP / UART 通道管理与指令序列执行', alt: '多协议调试控制台，显示通道管理与历史指令' },
+      { src: 'images/mix-parse.jpg',     title: 'Bin 解析与 dBm 计算', desc: '拖入 Bin 文件生成 CSV，批量计算频域指标',   alt: 'Bin 文件解析与 dBm 计算面板' }
+    ],
+    atlas: [
+      { src: 'images/atlas-live.jpg',    title: '实时数据监控',       desc: '多通道测试结果实时刷新，FAIL 项高亮',       alt: '测试平台监控工具，显示多通道测试结果' },
+      { src: 'images/atlas-history.jpg', title: '历史数据批处理',     desc: '按 SLOT / 日期 / 状态筛选，一键导出 CSV',   alt: 'Atlas 历史数据处理界面，带筛选与导出功能' }
+    ]
+  };
+
+  let activeProject = 'mix';
+  let activeIndex = 0;
+
+  const galImg = document.getElementById('galImg');
+  const galTitle = document.getElementById('galTitle');
+  const galDesc = document.getElementById('galDesc');
+  const galThumbs = document.getElementById('galThumbs');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+
+  function currentList() { return GALLERY[activeProject]; }
+
+  function renderThumbs() {
+    galThumbs.innerHTML = '';
+    currentList().forEach((item, i) => {
+      const b = document.createElement('button');
+      b.className = 'gal-thumb' + (i === activeIndex ? ' is-active' : '');
+      b.setAttribute('aria-label', '查看 ' + item.title);
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = '';
+      img.loading = 'lazy';
+      b.appendChild(img);
+      b.addEventListener('click', () => show(i));
+      galThumbs.appendChild(b);
+    });
+  }
+
+  function show(index) {
+    const list = currentList();
+    activeIndex = (index + list.length) % list.length;
+    const item = list[activeIndex];
+    galImg.src = item.src;
+    galImg.alt = item.alt;
+    galTitle.textContent = item.title;
+    galDesc.textContent = item.desc;
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    lbCap.textContent = '';
+    const b = document.createElement('b');
+    b.textContent = item.title;
+    lbCap.appendChild(b);
+    lbCap.appendChild(document.createTextNode(item.desc));
+    [...galThumbs.children].forEach((el, i) => el.classList.toggle('is-active', i === activeIndex));
+  }
+
+  function setTab(key) {
+    activeProject = key;
+    document.querySelectorAll('.gal-tab').forEach(t => {
+      const on = t.dataset.tab === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    activeIndex = 0;
+    renderThumbs();
+    show(0);
+  }
+
+  document.querySelectorAll('.gal-tab').forEach(t =>
+    t.addEventListener('click', () => setTab(t.dataset.tab))
+  );
+  document.getElementById('galPrev').addEventListener('click', () => show(activeIndex - 1));
+  document.getElementById('galNext').addEventListener('click', () => show(activeIndex + 1));
+
+  // 灯箱
+  function openLightbox() { lightbox.hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeLightbox() { lightbox.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('galZoom').addEventListener('click', openLightbox);
+  galImg.addEventListener('click', openLightbox);
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); show(activeIndex - 1); });
+  document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); show(activeIndex + 1); });
+
+  document.addEventListener('keydown', e => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') show(activeIndex - 1);
+    if (e.key === 'ArrowRight') show(activeIndex + 1);
+  });
+
+  // 卡片上的「界面预览」跳转到对应标签
+  document.querySelectorAll('[data-goto]').forEach(el => {
+    const go = () => {
+      setTab(el.dataset.goto);
+      document.getElementById('preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    el.addEventListener('click', go);
+    if (el.classList.contains('card-shot')) {
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    }
+  });
+
+  renderThumbs();
+  show(0);
 </script>
 
 </body>
